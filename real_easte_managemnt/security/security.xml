@@ -1,0 +1,55 @@
+<odoo>
+    <data>
+
+        <record id="real_estate_categ" model="ir.module.category">
+            <field name="name">Real Estate</field>
+        </record>
+
+        <record id="real_estat_privilege_security_category" model="res.groups.privilege">
+            <field name="name">Real Estate</field>
+            <field name="category_id" ref="real_estate_categ"/>
+        </record>
+
+        <record id="rent_real_estat_privilege_security_category" model="res.groups.privilege">
+            <field name="name">Real Estate Rent</field>
+            <field name="category_id" ref="real_estate_categ"/>
+        </record>
+
+
+        <record id="real_estat_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="privilege_id" ref="real_estat_privilege_security_category"/>
+        </record>
+
+        <record id="rent_real_estat_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="privilege_id" ref="rent_real_estat_privilege_security_category"/>
+        </record>
+
+        <record id="real_estate_manger" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="privilege_id" ref="real_estat_privilege_security_category"/>
+            <field name="implied_ids" eval="[(4, ref('real_estat_user'))]"/>
+        </record>
+
+        <record id="real_estate_super_manger" model="res.groups">
+            <field name="name">Super Manager</field>
+            <field name="privilege_id" ref="real_estat_privilege_security_category"/>
+        </record>
+
+        <record id="real_estate_super_manger1" model="res.groups">
+            <field name="name">Super Manager1</field>
+            <field name="implied_ids" eval="[(4, ref('real_estat_user'))]"/>
+        </record>
+
+
+        <!--		<record id="show_seller_product_product_rule" model="ir.rule">-->
+        <!--			<field name="name">Seller Product Only</field>-->
+        <!--			<field name="model_id" ref="product.model_product_product"/>-->
+        <!--			<field name="domain_force">[('product_tmpl_id.marketplace_seller_id','=',user.partner_id.id)]</field>-->
+        <!--			<field name="perm_unlink" eval="0"/>-->
+        <!--			<field name="groups" eval="[(4, ref('marketplace_seller_group'))]"/>-->
+        <!--		</record>-->
+
+    </data>
+</odoo>

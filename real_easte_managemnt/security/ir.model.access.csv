@@ -1,2 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_real_easte_user,real_easte.user,model_real_estate,base.group_user,1,1,1,1
+access_real_easte_user,real_easte.user,model_real_estate,real_estat_user,1,1,1,1
+access_real_easte_super_user,real_easte.super.user,model_real_estate,real_easte_managemnt.real_estate_super_manger,1,0,0,0
+access_unit_user,real_easte.user,model_unit_unit,base.group_user,1,1,1,1
+access_real_easte_tag_user,real_easte.user,model_real_estate_tags,,1,1,1,1
+acess_api_access_token,api.access_token,model_api_access_token,,1,1,1,1
+acess_request_log,request.log,model_request_log,,1,1,1,1

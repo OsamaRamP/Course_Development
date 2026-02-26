@@ -21,7 +21,8 @@ Long description of module's purpose
 
     # always loaded
     'data': [
-         'security/ir.model.access.csv',
+        'security/security.xml',
+        'security/ir.model.access.csv',
         'views/real_estate.xml',
         'views/templates.xml',
     ],
@@ -30,4 +31,3 @@ Long description of module's purpose
         'demo/demo.xml',
     ],
 }
-
